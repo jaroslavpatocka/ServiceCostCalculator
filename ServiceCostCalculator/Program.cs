@@ -1,1 +1,82 @@
-﻿Console.WriteLine("Hello, World!");
+﻿
+using ServiceCostCalculator;
+using System;
+
+
+/*
+ Zadání: 
+Program se postupně zeptá na 7 údajů: hodiny, sazbu, km, sazbu/km, noci, cenu/noc a materiál. Zadej 5; 1100; 100; 20; 1; 2000; 500. Vypiš načtené hodnoty; při vstupu abc nebo -1 vyžádej opravu.
+Postup: Načti hodiny, kilometry, sazby, noci, cenu hotelu a materiál. Pro peníze použij decimal, pro noci celé číslo; sazbu DPH ulož do pojmenované konstanty. Použij TryParse a odmítni záporné hodnoty.
+ */
+
+
+Console.WriteLine("Zadejte počet hodin:");
+int hours = ReadIntInput();
+Console.WriteLine("Zadejte sazbu za hodinu:");
+double hourCost = ReadDoubleInput();
+Console.WriteLine("Zadejte počet kilometrů:");
+double travelCost_km = ReadDoubleInput();
+Console.WriteLine("Zadejte sazbu za kilometr:");
+decimal kmCost = ReadDecimalInput();
+Console.WriteLine("Zadejte počet nocí:");
+int hotelNight = ReadIntInput();
+Console.WriteLine("Zadejte cenu za noc:");
+decimal hotelCost = ReadDecimalInput();
+Console.WriteLine("Zadejte cenu materiálu:");
+decimal materialCost = ReadDecimalInput();
+
+
+Provider provider = new Provider(hours, hourCost, travelCost_km, kmCost, hotelNight, materialCost);
+
+Console.WriteLine("\nNačtené hodnoty:");
+Console.WriteLine($"Hodiny: {provider.hours}");
+Console.WriteLine($"Sazba za hodinu: {provider.hourCost}");
+Console.WriteLine($"Kilometry: {provider.travelCost_km}");
+Console.WriteLine($"Noci: {provider.hotelNight}");
+Console.WriteLine($"Cena za noc: {provider.materialCost}");
+
+int ReadIntInput()
+{
+    while (true)
+    {
+        string input = Console.ReadLine();
+        if (int.TryParse(input, out int value) && value >= 0)
+        {
+            return value;
+        }
+        else
+        {
+            Console.WriteLine("Neplatný vstup. Zadejte prosím celé číslo větší nebo rovno 0.");
+        }
+    }
+}
+double ReadDoubleInput()
+{
+    while (true)
+    {
+        string input = Console.ReadLine();
+        if (double.TryParse(input, out double value) && value >= 0)
+        {
+            return value;
+        }
+        else
+        {
+            Console.WriteLine("Neplatný vstup. Zadejte prosím číslo větší nebo rovno 0.");
+        }
+    }
+}
+decimal ReadDecimalInput()
+{
+    while (true)
+    {
+        string input = Console.ReadLine();
+        if (decimal.TryParse(input, out decimal value) && value >= 0)
+        {
+            return value;
+        }
+        else
+        {
+            Console.WriteLine("Neplatný vstup. Zadejte prosím číslo větší nebo rovno 0.");
+        }
+    }
+}
