@@ -18,7 +18,12 @@ namespace ServiceCostCalculator
             this.kmCost = kmCost;
             this.hotelNight = hotelNight;
             this.materialCost = materialCost;
+            
         }
+
+        private decimal hotelNightCost = 2000m; // Cena za noc v hotelu
+        private const double VAT = 0.21; // 21% DPH
+
 
         public int hours { get; private set; }
         public double hourCost { get; private set; }
@@ -26,6 +31,43 @@ namespace ServiceCostCalculator
         public decimal kmCost { get; private set; }
         public int hotelNight { get; private set; }
         public decimal materialCost { get; private set; }
+        
 
+       
+
+        public decimal CalculateTotalCost()
+        {
+            decimal totalCost = 0;
+            
+
+            // Výpočet nákladů na práci
+            totalCost += (decimal)hours * (decimal)hourCost;
+            // Výpočet nákladů na cestu
+            totalCost += (decimal)travelCost_km * kmCost;
+            // Výpočet nákladů na hotel
+            totalCost += (decimal)hotelNight * (decimal)hotelNightCost;
+            // Přidání ceny materiálu
+            totalCost += materialCost;
+
+            
+
+            return totalCost;
+        }
+
+       
+        public decimal CalculateVatAmount()
+        {
+            decimal totalCost = CalculateTotalCost();
+
+            decimal vatAmount = totalCost * (decimal)VAT;
+            return vatAmount;
+        }
+       public decimal CalculateTotalCostWithVat()
+        {
+            decimal totalCost = CalculateTotalCost();
+
+            decimal totalCostWithVat = totalCost + CalculateVatAmount();
+            return totalCostWithVat;
+        }
     }
 }
