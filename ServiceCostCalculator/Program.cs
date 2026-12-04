@@ -49,22 +49,27 @@ while (true)
     Console.WriteLine("Zadejte sazbu za kilometr:");
     decimal kmCost = ReadDecimalInput();
     Console.WriteLine("Zadejte počet nocí:");
-    int hotelNight = ReadIntInput();
-    //Console.WriteLine("Zadejte cenu za noc:");
-    //decimal hotelCost = ReadDecimalInput();
+    int hotelNightCount = ReadIntInput();
+    Console.WriteLine("Zadejte cenu za noc:");
+    decimal hotelNightCost = ReadDecimalInput();
     Console.WriteLine("Zadejte cenu materiálu:");
     decimal materialCost = ReadDecimalInput();
 
 
-    Provider provider = new Provider(hours, hourCost, travelCost_km, kmCost, hotelNight, materialCost);
+    Provider provider = new Provider(hours, hourCost, travelCost_km, kmCost, hotelNightCount, hotelNightCost, materialCost);
 
     Console.WriteLine("\nNačtené hodnoty:");
     Console.WriteLine($"Hodiny: {provider.hours}");
     Console.WriteLine($"Sazba za hodinu: {provider.hourCost}");
     Console.WriteLine($"Kilometry: {provider.travelCost_km}");
     Console.WriteLine($"Noci: {provider.hotelNight}");
-    
+    Console.WriteLine($"Cena za hotel: {provider.hotelNightCost}");
 
+
+
+
+    Console.WriteLine($"Cena dopravy: {provider.CalculateTravelCost():C}");
+    Console.WriteLine($"Cena hotelu: {provider.CalculateHotelCost():C}");
     Console.WriteLine($"Částka DPH: {provider.CalculateVatAmount():C}");
     Console.WriteLine($"Částka bez DPH: {provider.CalculateTotalCost():C}");
     Console.WriteLine($"\nCelková cena služby (včetně DPH): {provider.CalculateTotalCostWithVat():C}");
