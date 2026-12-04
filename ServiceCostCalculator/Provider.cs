@@ -1,16 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Reflection.Emit;
-using System.Text;
-
-namespace ServiceCostCalculator
+﻿namespace ServiceCostCalculator
 {
-     class Provider //(int hours, double hourCost, double travelCost_km, int hotelNight, decimal materialCost)
+     class Provider
     {
         //hodiny, sazbu, km, sazbu/km, noci, cenu/noc a materiál
-
-
-        public Provider(int hours, double hourCost, double travelCost_km, decimal kmCost, int hotelNightCount, decimal hotelNightCost, decimal materialCost)
+         public Provider(int hours, decimal hourCost, decimal travelCost_km, decimal kmCost, int hotelNightCount, decimal hotelNightCost, decimal materialCost)
         {
             this.hours = hours;
             this.hourCost = hourCost;
@@ -23,33 +16,27 @@ namespace ServiceCostCalculator
         }
 
       
-        private const double VAT = 0.21; // 21% DPH
+        private const decimal VAT = 0.21m; // 21% DPH
 
-        private decimal totalCost = 0m;
 
         public int hours { get; private set; }
-        public double hourCost { get; private set; }
-        public double travelCost_km { get; private set; }
+        public decimal hourCost { get; private set; }
+        public decimal travelCost_km { get; private set; }
         public decimal kmCost { get; private set; }
         public int hotelNight { get; private set; }
         public decimal hotelNightCost { get; private set; }
         public decimal materialCost { get; private set; }
 
-
-        /*###############################################################################################################################*/
-        /*###############################################################################################################################*/
-        /*###############################################################################################################################*/
-
-        public decimal CalculateTotalCost()
+            public decimal CalculateTotalCost()
         {
-            totalCost = 0m; // Reset totalCost before calculation
+            decimal totalCost = 0m;
 
             // Výpočet nákladů na práci
-            totalCost += (decimal)hours * (decimal)hourCost;
+            totalCost += CalculateHoursCost();
             // Výpočet nákladů na cestu
-            totalCost += (decimal)travelCost_km * kmCost;
+            totalCost += CalculateTravelCost();
             // Výpočet nákladů na hotel
-            totalCost += (decimal)hotelNight * (decimal)hotelNightCost;
+            totalCost += CalculateHotelCost();
             // Přidání ceny materiálu
             totalCost += materialCost;
 
@@ -57,28 +44,35 @@ namespace ServiceCostCalculator
         }
 
 
+        public decimal CalculateHoursCost()
+        {
+            // Výpočet nákladů na práci
+            decimal hoursCost = (decimal)hours * hourCost;
+            return hoursCost;
+        }
+
         public decimal CalculateHotelCost()
         {
             // Výpočet nákladů na hotel
-            decimal hotelCost = (decimal)hotelNight * (decimal)hotelNightCost;
+            decimal hotelCost = (decimal)hotelNight * hotelNightCost;
             return hotelCost;
         }
         public decimal CalculateTravelCost()
         {
             // Výpočet nákladů na cestu
-            decimal travelCost = (decimal)travelCost_km * kmCost;
+            decimal travelCost = travelCost_km * kmCost;
             return travelCost;
         }
-        public decimal CalculateVatAmount()
+        public decimal CalculateVatAmount(decimal totalCost)
         {
             // Výpočet částky DPH
-            decimal vatAmount = CalculateTotalCost() * (decimal)VAT;
+            decimal vatAmount = totalCost * VAT;
             return vatAmount;
         }
-       public decimal CalculateTotalCostWithVat()
+       public decimal CalculateTotalCostWithVat(decimal totalCost, decimal vatAmount)
         {
             // Výpočet celkové ceny služby včetně DPH
-            decimal totalCostWithVat = CalculateTotalCost() + CalculateVatAmount();
+            decimal totalCostWithVat = totalCost + vatAmount;
             return totalCostWithVat;
         }
     }
